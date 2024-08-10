@@ -61,5 +61,18 @@ GPT의 응답은 다음과 같은 구조로 반환:
 }
 ```
 
+
+```
+       Mono<GPTResponseDTO> responseMono = webClient.post()
+                .uri(apiUrl)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(request)
+                .retrieve()
+                .bodyToMono(GPTResponseDTO.class);
+
+```
+WebClient 를 이용하여 요청을 보낼시 수월하게 응답 받을 수 있음.
+
 응답의 `"content"` 필드에는 요청에 대한 GPT의 답변이 포함 되며 이를 활용해서 코드를 짜면 됨.
 
