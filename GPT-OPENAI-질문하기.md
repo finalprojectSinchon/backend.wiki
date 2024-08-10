@@ -61,6 +61,7 @@ GPT의 응답은 다음과 같은 구조로 반환:
 }
 ```
 
+### 요청 보내기
 
 ```
        Mono<GPTResponseDTO> responseMono = webClient.post()
